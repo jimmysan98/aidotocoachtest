@@ -1,303 +1,187 @@
+**English** | [Русский](README.ru.md)
+
 <div align="center">
 
-<img src="assets/readme-banner.png" alt="AIDOTA — голосовой ИИ-тренер по Dota 2" width="100%">
+<img src="assets/readme-banner.png" alt="AIDOTA — voice-enabled AI coach for Dota 2" width="100%">
 
 # AIDOTA
 
-**Голосовой ИИ-тренер по Dota 2:** Астра и Джарвис слушают игру, видят матч через GSI,
-дают точечные советы, разбирают ваши матчи и учат играть — от первого ластхита до
-профи-таймингов.
+**Voice-enabled AI coach for Dota 2.** Astra and Jarvis use Game State Integration (GSI) to follow the match, provide targeted guidance, review past games, and help players learn from their first last hits through advanced timings.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-a855f7.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10–3.15-38bdf8.svg)](requirements.txt)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0ea5e9.svg)](#требования)
-[![Tests](https://img.shields.io/badge/tests-731%20passed-34d399.svg)](#тесты-и-качество)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0ea5e9.svg)](#requirements)
 [![Version](https://img.shields.io/badge/version-1.2.0-f59e0b.svg)](CHANGELOG.md)
-[![UI: Minimalist Dark](https://img.shields.io/badge/ui-minimalist%20dark-6366f1.svg)](#возможности)
-[![Icons: Vector SVG](https://img.shields.io/badge/icons-vector%20svg-10b981.svg)](#возможности)
+[![UI: Minimalist Dark](https://img.shields.io/badge/ui-minimalist%20dark-6366f1.svg)](#features)
 
-[Установка](#установка) · [Возможности](#возможности) · [Скриншоты](#скриншоты) ·
-[Команды](#голосовые-команды) · [Разработка](#разработка) · [Сборка](#сборка-установщика)
+[Installation](#installation) · [Features](#features) · [Screenshots](#screenshots) · [Voice commands](#voice-commands) · [Development](#development) · [Installer build](#installer-build)
 
 </div>
 
----
+The current voice recognition model, coach personas, and many interface labels are Russian-language. English documentation does not imply that the app has been localized into English.
 
-## Установка
+## Installation
 
-1. Скачайте **`AIDOTA_Setup.exe`** из раздела **Releases** вашего репозитория
-   (или соберите сами — см. [docs/BUILD.md](docs/BUILD.md)).
-2. Запустите установщик и следуйте инструкциям (установка не требует прав
-   администратора; при желании добавьте ярлык на рабочий стол и автозапуск).
-3. Откройте **AIDOTA** — при первом запуске создастся `config.json` с настройками
-   по умолчанию. Компактная русская модель Vosk уже входит в установщик, поэтому
-   голосовое распознавание работает сразу.
-4. Во вкладке **«Настройки»** выберите микрофон, динамики, уровень игры и
-   (по желанию) вставьте API-ключ ИИ. Без ключа доступен бесплатный резервный ИИ.
-5. Во вкладке **«Диагностика»** нажмите **«Подключить к Dota 2 (GSI)»** и
-   **«Добавить в Steam»** — и можно запускать тренера во время матча.
+1. Check [GitHub Releases](https://github.com/jimmysan98/aidotocoachtest/releases) for `AIDOTA_Setup.exe`, or build it using [docs/BUILD.md](docs/BUILD.md).
+2. Run the installer. Administrator privileges are not required according to the project documentation. You can add a desktop shortcut and startup entry.
+3. Launch AIDOTA. On first launch, it creates `config.json`; the compact Russian Vosk recognition model is included in the installer.
+4. Under Settings («Настройки»), select the microphone, speakers, skill level and, optionally, an AI API key. The app also provides a fallback AI preset.
+5. In Diagnostics («Диагностика»), connect Dota 2 via GSI («Подключить к Dota 2 (GSI)») and optionally add the app to Steam.
 
-> **Важно:** установщик собран без пользовательского `config.json` — ваши ключи и
-> настройки никогда не попадают в дистрибутив и репозиторий.
+The installer is built without user-specific `config.json`. Credentials and settings must not be included in a distribution or committed.
 
-## Скриншоты
+## Screenshots
 
-| Живой матч: герой, нетворс, предметы и советы по закупке |
+| Live match: hero, net worth, items and purchase advice |
 |---|
-| ![Живой матч и советы по закупке](assets/screenshot-live-match.png) |
+| ![Live match and item recommendations](assets/screenshot-live-match.png) |
 
-| Дашборд | ИИ-чат |
+| Dashboard | AI chat |
 |---|---|
-| ![Дашборд AIDOTA](assets/screenshot-dashboard.png) | ![ИИ-чат AIDOTA](assets/screenshot-chat.png) |
+| ![AIDOTA dashboard](assets/screenshot-dashboard.png) | ![AI chat](assets/screenshot-chat.png) |
 
-| Настройки и уровень игры |
+| Settings and skill level |
 |---|
-| ![Настройки AIDOTA](assets/screenshot-settings.png) |
+| ![AIDOTA settings](assets/screenshot-settings.png) |
 
-## Возможности
+## Features
 
-| | Возможность |
+- **Context-aware coach:** tactical GSI briefing (stage, role, hero, gold, inventory, threats, power spikes, objectives and mistakes), relevant knowledge retrieval, tool-assisted reasoning and safeguards against hallucinations. The coach persona favors short, direct responses in Russian.
+- **Four skill levels:** beginner, amateur, experienced and pro, with progressively deeper tactical explanations.
+- **Hero and patch knowledge base:** the documented database covers 127 heroes and patches 7.36 / 7.37, including counter-items, counter-picks, synergies, skill builds, item timings and neutral objectives. Patch-specific information may become outdated.
+- **Hybrid speech synthesis (HumanTTS):** Edge-TTS in-memory streaming (`ru-RU-DmitryNeural` / `ru-RU-SvetlanaNeural`), static phrase caching, priority queue, interruption for high-priority alerts, pronunciation dictionary for Dota terms and pre-recorded fillers. Includes offline and Piper/SAPI fallback paths and an RVC hook.
+- **Voice input:** push-to-talk or open microphone using offline Russian Vosk recognition.
+- **Game overlay:** translucent card with animations and listening indicator; hide/show with `Alt+Z`.
+- **GSI context:** HTTP keep-alive, packet merging, snapshot caching, hero facets and active status/debuff tracking.
+- **Match review:** OpenDota and AI for farming, KDA, item timings, benchmarks, build comparisons and advice.
+- **Draft guidance:** hero recommendations and explanations for the opposing lineup and selected role.
+- **Live HUD:** hero, level, gold, net worth, KDA, match time, inventory and ultimate cooldown via GSI.
+- **Item recommendations:** suggested next purchase, its cost, gold still required and the reasons for choosing it.
+- **Diagnostics:** microphone, audio, Vosk model, GSI ports, Dota 2 and API connectivity.
+- **Rust/Python bridge:** can fall back to Python when a native accelerator is missing or incompatible, including Windows Bad Image cases.
+- **Local memory:** stores coaching feedback and frequent mistakes across matches.
+- **Minimalist dark interface:** SVG icons, high-DPI support, glass-like panels, animations and reduced-motion preference.
+
+## Skill levels
+
+| Level | Coaching style |
 |---|---|
-| 🧠 | **Умный ИИ-тренер.** Тактический брифинг по GSI (стадия, роль, герой, золото, инвентарь, угрозы, паверспайки, цели, ошибки), подбор знаний под конкретный вопрос, tool-loop с инструментами и защита от галлюцинаций. Строгая персона профессионального тренера: лаконичные фразы (1–2 предложения, до 18 слов), дотерский сленг, числа словами и отсутствие Markdown-мусора. |
-| 🎓 | **Четыре уровня игры.** Новичок — объяснение терминов и простые шаги; Любитель — баланс; Опытный и Профи — тайминги, темп карты, окна драфта, экономика байбека и контроль объектов без разжёвывания основ. |
-| 📚 | **База знаний на всех 127 героев и мета патчей 7.36 / 7.37.** Контр-предметы, контрпики, синергии, порядок прокачки, билды по ролям с таймингами. Новые артефакты (Khanda, Parasma, Harpoon, Disperser, Phylactery, Pavise, Diadem, Blood Grenade), отслеживание логова Рошана по циклу день/ночь, актуальные тиры нейтральных предметов (0/15/25/35/60 мин). |
-| 🗣️ | **Живой гибридный TTS (HumanTTS).** In-memory стриминг через Edge-TTS (`ru-RU-DmitryNeural`/`ru-RU-SvetlanaNeural`) напрямую в оперативную память без записи файлов на диск с нулевой задержкой. Умный кэш статических фраз (MD5-хэш), приоритетная очередь с мгновенным прерыванием (Barge-In на низком ХП <25%), фонетический словарь дотерского сленга (бэкабэ, тэпэ, хэпэ, маны, кадэ, мисс, гэпээм) и предзаписанные аудио-филлеры раздумий. Офлайн-фолбэк (fallback) и резерв на Piper TTS / SAPI, хук под RVC. |
-| 🎙️ | **Голосовое управление в матче.** Push-to-Talk или свободный микрофон, офлайн-распознавание речи Vosk, команды на естественном языке. |
-| 🪟 | **Игровой оверлей.** Полупрозрачная карточка поверх Dota 2 с плавным появлением, логотипом и индикатором прослушивания; скрывается по `Alt+Z`. |
-| ⚡ | **Высокопроизводительный GSI-контекст.** HTTP-сервер с поддержкой keep-alive, zero-copy слиянием пакетов и кэшированием снапшотов. Детекция аспектов героев (Facets), контроль активных дебаффов и статусов контроля (стан, хекс, сайленс, бессилие, брейк, бкб) и быстрый поиск героев за O(1) (ускорение в 57 раз). |
-| 📈 | **Разбор сыгранных матчей.** OpenDota + ИИ: фарм, KDA, тайминги предметов, бенчмарки, сравнение закупа с эталонным билдом и персональные советы. |
-| 🎯 | **Драфт и контрпики.** Рекомендации героев под вражеский драфт и вашу позицию, объяснение сильных и слабых сторон. |
-| 📺 | **Живой HUD в оверлее и дашборде.** Герой, уровень, золото, нетворс, KDA, время матча, инвентарь и кулдаун ультимейта обновляются из GSI в реальном времени. |
-| 🛒 | **Советы по закупке с объяснением «почему».** Блок «Что купить дальше» прямо в дашборде: предмет под текущего врага, его цена, нехватка золота и причина — например, Ghost Scepter против Omnislash Джаггернаута или MKB против уклонений Фантомки. |
-| 🩺 | **Самодиагностика.** Проверка микрофона, звука, модели Vosk, GSI-портов, Dota 2 и доступа к API в один клик. |
-| 🛡️ | **Отказоустойчивый Rust/Python мост.** Защита от критических системных окон Windows (подавление диалогов `Bad Image` 0xc0e90002 через `SEM_FAILCRITICALERRORS`), автоматический и бесшовный fallback на быстрый чистый Python при отсутствии или несовместимости сторонних C/Rust-библиотек. |
-| 💾 | **Память между матчами.** Реплики, уроки разборов и частые ошибки сохраняются локально и учитываются в следующих ответах. |
-| 🎨 | **Минималистичный интерфейс и векторная SVG-графика.** Сдержанная тёмная эстетика без визуального шума, стеклянные панели, деликатные границы, векторные SVG-иконки вместо цветных эмодзи (чёткие на любых High-DPI экранах и работающие 100% оффлайн), исключено дублирование значков в кнопках управления, плавные переходы, toast-уведомления и поддержка `prefers-reduced-motion`. |
+| Beginner | Explains terminology and suggests a simple step with a short reason. |
+| Amateur | Balances explanations with tactical advice and timings. |
+| Experienced | Focuses on power spikes, tempo, wards and smoke timings. |
+| Pro | Covers draft windows, buyback economy, objective control and decisions in depth. |
 
-## Уровни игры
+## Requirements
 
-Настройка **«Уровень игры»** меняет стиль и глубину ответов тренера:
-
-| Уровень | Что получите |
+| Component | Purpose |
 |---|---|
-| 🐣 **Новичок** | Тренер объясняет термины в скобках (БКБ, байбек, вижн, ластхит), даёт один простой шаг и короткое «почему». |
-| ⚔ **Любитель** | Объясняет сложные моменты, но уже даёт тактические советы и тайминги. |
-| 🧠 **Опытный** | Минимум основ: паверспайки, темп карты, тайминги вижна и смоков. |
-| 👑 **Профи** | Глубокая аналитика: окна драфта, экономика байбека, контроль объектов, разбор решений. |
+| Windows 10 / 11 | Overlay, SAPI, global hotkeys, WebView2 |
+| Dota 2 + Steam | Match integration via GSI |
+| Internet | Online voices, OpenDota and cloud AI |
+| AI API key (DeepSeek / OpenRouter / Groq / OpenAI / Gemini) or Ollama | AI coaching and match review; a fallback preset is available |
+| Python 3.10–3.15 | Source development and building |
+| Vosk `vosk-model-small-ru-0.22` (~87 MB) | Offline speech recognition, included in installer |
 
-Попробуйте в чате: *«что такое бкб?»*, *«что собрать против фантомки?»*,
-*«кого пикнуть против медузы?»*, *«что качать на пудже?»*.
+## Voice commands
 
-## Требования
+Use the coach's name (**Астра** or **Джарвис**). The following Russian examples reflect the current voice interface.
 
-| Компонент | Назначение | Обязательно |
-|---|---|---|
-| Windows 10 / 11 | Оверлей, SAPI, глобальные хоткеи, WebView2 | Да |
-| Dota 2 + Steam | GSI и чтение ситуации матча | Для матчей |
-| Интернет | Нейросетевые голоса, OpenDota, облачный ИИ | Для онлайн-функций |
-| API-ключ ИИ (DeepSeek / OpenRouter / Groq / OpenAI / Gemini) или Ollama | Умные советы и разбор матчей | Рекомендуется (есть бесплатный резерв) |
-| Python 3.10–3.15 | Только для запуска из исходников и сборки | Для разработки |
-| Модель Vosk `vosk-model-small-ru-0.22` (~87 МБ) | Офлайн-распознавание речи | Входит в установщик |
-
-## Голосовые команды
-
-Называйте тренера по имени (**Астра** или **Джарвис**):
-
-| Фраза | Действие |
+| Phrase | Action |
 |---|---|
-| *«Астра привет»* / *«Джарвис, ты тут?»* | Приветствие и проверка связи |
-| *«Что такое БКБ?»*, *«Объясни, что значит байбек»* | Простое объяснение терминов |
-| *«Что купить на пуджа»*, *«Сборка на сфа»* | Закупка, раскачка и тактика |
-| *«Что купить дальше»*, *«Что собрать против них»* | Предмет под текущую минуту и драфт |
-| *«Кого мне пикнуть»*, *«Кого взять из моих»* | Герой из вашего пула под драфт |
-| *«Разбор матча»*, *«Последний матч»* | Послематчевый разбор через OpenDota и ИИ |
-| *«Мои ошибки»*, *«Что я делаю не так»* | Разбор текущего матча по GSI |
-| *«Совет»*, *«Как играть»*, *«Ситуация»* | Оценка обстановки на карте |
-| *«Драфт»*, *«Кого банить»* | Анализ пиков и банов |
-| *«Мета»*, *«Топ героев»* | Сильнейшие герои патча по винрейту |
-| *«Статус»*, *«Что по игре»* | Время, счёт, герой, KDA, предметы, цели |
-| *«Я мид»*, *«Я тройка»*, *«Я полная поддержка»* | Смена игровой позиции |
-| *«Скрой окно»* / *«Покажи окно»* | Скрыть/показать оверлей (или `Alt+Z`) |
-| *«Настройки»* | Открыть окно параметров |
-| *«Замолчи»*, *«Стоп»* / *«Включи голос»* | Отключить/включить озвучку |
-| *«Выход»*, *«Пока»* | Завершение работы |
+| «Астра привет» / «Джарвис, ты тут?» | Greeting and connection check |
+| «Что такое БКБ?» / «Объясни, что значит байбек» | Explain terminology |
+| «Что купить на пуджа» / «Сборка на сфа» | Build, skills and tactics |
+| «Что купить дальше» | Suggest next item |
+| «Кого мне пикнуть» | Hero suggestions |
+| «Разбор матча» / «Последний матч» | Review past match via OpenDota and AI |
+| «Мои ошибки» | Analyze the current match from GSI |
+| «Совет» / «Как играть» / «Ситуация» | Evaluate current game |
+| «Драфт» / «Кого банить» | Draft guidance |
+| «Мета» / «Топ героев» | Meta information |
+| «Статус» / «Что по игре» | Time, score, hero, KDA, items, objectives |
+| «Я мид» / «Я тройка» | Change playing role |
+| «Скрой окно» / «Покажи окно» | Hide/show overlay |
+| «Настройки» | Settings |
+| «Замолчи» / «Стоп» / «Включи голос» | Turn speech output off/on |
+| «Выход» / «Пока» | Exit |
 
-## Горячие клавиши
+## Hotkeys
 
-| Клавиши | Действие |
+| Key | Action |
 |---|---|
-| **`Alt+Z`** | Скрыть / показать оверлей поверх игры (настраивается) |
-| **`V`** | Push-to-Talk: зажмите для голосового ввода (настраивается) |
-| `—` / `⚙` в окне оверлея | Свернуть оверлей / открыть настройки |
+| `Alt+Z` | Hide/show the game overlay (configurable) |
+| `V` | Hold to speak (configurable) |
+| Minimize / Settings buttons | Minimize the overlay or open settings |
 
-## Архитектура
+## Architecture
 
-```
-main.py                 Точка входа и CLI-команды
-run.bat                 Быстрый запуск в один клик под Windows
-clean_project.py        Глубокая очистка кэшей, артефактов и сжатие ассетов
-build_exe.py            Сборка exe + AIDOTA_Setup.exe (PyInstaller + Inno Setup)
-installer.iss           Скрипт установщика Inno Setup
-AIDOTA.spec             Спецификация PyInstaller
-config.example.json     Пример конфигурации (без секретов)
-default_preset.json     Пресет настроек по умолчанию
-docs/
-  BUILD.md              Как собрать приложение и релиз
-  BEGINNER_RELEASE.md   План апгрейда «тренер для новичков + релиз»
-  COACH_UPGRADE.md      План и контракты умного тренера
-aidota/
-  gui_app.py            Главное окно и веб-дашборд (pywebview) + Tk-фолбэк
-  web_app.py            API-мост между веб-интерфейсом и ядром
-  web/                  HTML/CSS/JS интерфейс (style-modern.css — дизайн-система, SVG-иконки)
-  tray.py               Системный трей Windows (pystray)
-  app.py                Оркестратор: микрофон → команда → тренер → оверлей/TTS
-  beginner.py           Уровни игры, глоссарий терминов, планы и упражнения
-  coach.py              Логика тренера: провайдеры LLM, контекст, память, инструменты
-  coach_brain.py        Тактический бриф по GSI, подбор знаний, промпты, санитайзер
-  coach_memory.py       Долговременная память (data/coach_memory.json)
-  meta_db.py            База знаний на 127 героев: билды, контрпики, прокачка
-  commands.py           Парсер команд со строгой активацией по имени тренера
-  context.py            GSI-контекст, радар угроз, детектор ошибок, авто-подсказки
-  gsi.py                GSI HTTP-сервер для приёма телеметрии из Dota 2
-  live_advice.py        Анализ закупа, советы «Что купить дальше» и объяснения причин
-  hotkeys.py            Глобальные клавиши (Win32) — Alt+Z, PTT, мышь
-  overlay.py            Игровой оверлей с анимациями и логотипом
-  tts.py                Гибридный HumanTTS (Edge-TTS in-memory, Piper TTS fallback, кэш, Barge-In, словарь сленга, RVC)
-  audio.py              Захват звука с микрофона и офлайн-распознавание Vosk
-  rust_bridge.py        Отказоустойчивый мост ускорения вычислений (C-ABI / pure-Python)
-  config.py             Управление конфигурацией (валидация, миграции, сохранение)
-  doctor.py             Комплексная самодиагностика системы (--doctor)
-  settings_gui.py       Вспомогательные функции настроек (проверка API, звук)
-  windows_icon.py       Нативная интеграция иконки Windows (AppUserModelID, WM_SETICON)
-  logging_setup.py      Структурированное логирование в консоль и файлы
-  dota_api.py           Клиент OpenDota API и кэширование
-  dota_install.py       Steam-интеграция, установка GSI, single-instance mutex
-  skills/               Макро-таймеры, кулдауны, лайн-матчапы
-  roles.py, heroes.py   Роли 1–5, каталог героев и нечёткий поиск
-  vision.py             Определение героя под курсором
-data/                   Снапшоты OpenDota (герои, предметы) + рантайм-память
-hero_icons/             Иконки героев (сжатые 8-bit PNG)
-assets/                 Логотип, иконки, баннер и скриншоты для README
-tests/                  Набор из 731 автоматических тестов (unittest)
-```
+| Path | Purpose |
+|---|---|
+| `main.py`, `run.bat` | Entry point and Windows launcher |
+| `build_exe.py`, `installer.iss`, `AIDOTA.spec` | PyInstaller and Inno Setup packaging |
+| `config.example.json`, `default_preset.json` | Example and default configuration |
+| `aidota/gui_app.py`, `web_app.py`, `web/` | Desktop window, bridge and web dashboard |
+| `aidota/app.py`, `beginner.py`, `coach.py`, `coach_brain.py`, `coach_memory.py` | Orchestration, skill levels, provider logic, context and local memory |
+| `aidota/meta_db.py`, `commands.py`, `context.py`, `gsi.py`, `live_advice.py` | Hero knowledge, parser, match context and item advice |
+| `aidota/hotkeys.py`, `overlay.py`, `tts.py`, `audio.py`, `rust_bridge.py` | Hotkeys, overlay, speech and optional native acceleration |
+| `aidota/config.py`, `doctor.py`, `settings_gui.py`, `windows_icon.py`, `logging_setup.py` | Configuration, diagnostics and Windows integration |
+| `aidota/dota_api.py`, `dota_install.py`, `skills/`, `roles.py`, `heroes.py`, `vision.py` | Game integration, timers, roles and hero lookup |
+| `data/`, `hero_icons/`, `assets/`, `tests/` | Fixtures, assets, screenshots and tests |
+| [docs/BUILD.md](docs/BUILD.md) | Build and release instructions |
 
-## Разработка
+## Development
 
 ```bat
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-
-# Запуск из исходников
-.venv\Scripts\python.exe main.py                   :: запуск с веб-интерфейсом и оверлеем
-.venv\Scripts\python.exe main.py --text            :: текстовый режим (ввод команд с клавиатуры)
-.venv\Scripts\python.exe main.py --doctor          :: самодиагностика окружения и портов
-.venv\Scripts\python.exe main.py --doctor --online :: расширенная диагностика со связью
-.venv\Scripts\python.exe main.py --install-gsi     :: установка конфига GSI в Dota 2
-.venv\Scripts\python.exe main.py --add-to-steam    :: добавить AIDOTA в библиотеку Steam
-.venv\Scripts\python.exe main.py --fetch-icons     :: загрузка иконок героев
-.venv\Scripts\python.exe main.py --update-data     :: обновление снапшотов OpenDota
-.venv\Scripts\python.exe clean_project.py          :: глубокая очистка кэшей и оптимизация ассетов
+.venv\Scripts\python.exe main.py
+.venv\Scripts\python.exe main.py --text
+.venv\Scripts\python.exe main.py --doctor
+.venv\Scripts\python.exe main.py --doctor --online
+.venv\Scripts\python.exe main.py --install-gsi
+.venv\Scripts\python.exe main.py --add-to-steam
+.venv\Scripts\python.exe main.py --fetch-icons
+.venv\Scripts\python.exe main.py --update-data
+.venv\Scripts\python.exe clean_project.py
 ```
 
-### Тесты и качество
+### Tests and quality
 
 ```bat
 .venv\Scripts\python.exe -m unittest discover -s tests -t .
 ```
 
-- **731 тест** (unittest), все зелёные (1 skipped); CI — `.github/workflows/ci.yml`
-  (Windows, Python 3.12/3.13).
-- Отдельные наборы: `test_rust_bridge.py`, `test_gsi_edge_cases.py`, `test_live_advice_edge_cases.py`,
-  `test_tts_pipeline_hardening.py`, `test_web_api_bridge.py`, `test_windows_platform_integration.py`,
-- Базовые наборы: `test_beginner_coach.py`, `test_coach_smart.py`,
-  `test_tts_comprehensive.py`, `test_tts_utils.py`, `test_gsi_and_patch_db.py`,
-  `test_windows_icon.py`, `test_coach_brain.py`, `test_meta_db_extra.py`,
-  `test_context_extra.py`, `test_release_readiness.py`.
-- Никаких сетевых вызовов в тестах — только фикстуры и мок-сессии.
+The source README records a 731-test suite (one skipped) and Windows CI with Python 3.12/3.13. See the current [Actions results](https://github.com/jimmysan98/aidotocoachtest/actions) for actual run status. Tests include native bridge, GSI, item recommendations, TTS, web API, Windows integration, coach, metadata and release readiness. They use fixtures and mock sessions without live network calls.
 
-### Сборка установщика
+### Installer build
 
 ```bat
 .venv\Scripts\python.exe build_exe.py
 ```
 
-Скрипт собирает `dist\AIDOTA\AIDOTA.exe`, добавляет модель Vosk и запускает
-Inno Setup (`installer.iss`) → `AIDOTA_Setup.exe` в корне проекта. Версия берётся
-из `aidota/__init__.py`. Полная инструкция — [docs/BUILD.md](docs/BUILD.md).
+The script builds `dist\AIDOTA\AIDOTA.exe`, includes the Vosk model and runs Inno Setup (`installer.iss`) to generate `AIDOTA_Setup.exe`. The version comes from `aidota/__init__.py`. See [docs/BUILD.md](docs/BUILD.md).
 
-## Конфигурация и приватность
+## Configuration and privacy
 
-- `config.json` **не коммитится** и не попадает в установщик — создаётся при первом
-  запуске из `default_preset.json`; пример — `config.example.json`.
-- API-ключи хранятся локально (при сохранении обфусцируются), в репозиторий и
-  установщик не включаются.
-- Память тренера (`data/coach_memory.json`) и профиль игрока
-  (`data/player_profile.json`) — локальные файлы, их можно удалить в любой момент.
-- Приложение работает офлайн: база знаний и таймеры доступны без сети; интернет
-  нужен для нейросетевой озвучки, OpenDota и облачного ИИ.
+- `config.json` is created at first launch from `default_preset.json`; see `config.example.json`.
+- API keys are stored locally, obfuscated on saving, and not included in the repository or installer. Never commit your own keys.
+- Coaching memory (`data/coach_memory.json`) and player profile (`data/player_profile.json`) are local files.
+- Knowledge base and timers work offline; internet access is needed for neural online voices, OpenDota and cloud AI.
 
-## Диагностика и частые вопросы
+## Troubleshooting
 
-<details>
-<summary><b>Нет звука при ответах</b></summary>
+| Problem | What to check |
+|---|---|
+| No speech output | Select the output device and check Edge-TTS connectivity; offline SAPI is available. |
+| Coach cannot see match | Run GSI setup in Diagnostics, restart Dota 2 and check `-gamestateintegration` in Steam launch options. |
+| Hero recognition fails | Use borderless windowed mode; exclusive fullscreen may block capture. |
+| Speech recognition fails | The compact Vosk model is bundled. The larger `vosk-model-ru-0.22` can be installed through the app. |
+| AI key errors | Update the key or select a fallback preset in Settings. |
+| Bad Image 0xc0e90002 (aidota_rust.dll) | Version 1.2.0 documents a Python fallback and suppression of critical loader dialogs. |
+| Development cache cleanup | Run `.venv\Scripts\python.exe clean_project.py` to remove caches, logs and temporary build files and optimize hero icons. |
 
-Проверьте устройство вывода в «Настройках» и интернет для Edge TTS. При отсутствии
-сети используется Windows SAPI.
-</details>
+## License and acknowledgments
 
-<details>
-<summary><b>Тренер не видит матч</b></summary>
+MIT — [LICENSE](LICENSE). Third-party components are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Dota 2 and related materials are trademarks of Valve Corporation; this project is not affiliated with Valve. Thanks to [OpenDota](https://www.opendota.com/), [Vosk](https://alphacephei.com/vosk/), [Edge TTS](https://github.com/rany2/edge-tts) and [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter).
 
-Откройте «Диагностику», нажмите «Подключить к Dota 2 (GSI)», перезапустите Dota 2.
-Параметр запуска `-gamestateintegration` должен быть в свойствах игры в Steam.
-</details>
-
-<details>
-<summary><b>Не работает определение героя под курсором</b></summary>
-
-Включите в Dota 2 режим «В окне без рамки» (Borderless Windowed) — в эксклюзивном
-полноэкранном режиме Windows блокирует захват экрана.
-</details>
-
-<details>
-<summary><b>Голосовое распознавание не работает</b></summary>
-
-В установщик входит компактная модель Vosk. Для большей точности скачайте большую
-модель `vosk-model-ru-0.22` из интерфейса и перезапустите приложение.
-</details>
-
-<details>
-<summary><b>ИИ отвечает ошибкой ключа</b></summary>
-
-Ключ истёк или неверен — обновите его в настройках. Без ключа можно выбрать
-бесплатный пресет (Pollinations) в один клик.
-</details>
-
-<details>
-<summary><b>Ошибка «Bad Image 0xc0e90002» при запуске (aidota_rust.dll)</b></summary>
-
-В версии 1.2.0 модуль загрузки ускорения защищён вызовом `SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX)` и оснащён 100% надёжным чистым Python-движком (pure-Python fallback). Если в вашей системе Windows 11 Smart App Control или Защитник блокировали стороннюю dll, теперь устаревший бинарник автоматически игнорируется и безопасно исключён из репозитория, а все вычисления мгновенно и без сбоев выполняются встроенным модулем Python.
-</details>
-
-<details>
-<summary><b>Как полностью очистить кэши и временные файлы разработки?</b></summary>
-
-Запустите скрипт `.venv\Scripts\python.exe clean_project.py` — он удалит артефакты `__pycache__`, `.pytest_cache`, `.cache`, логи и временные каталоги сборки, а также оптимизирует размер иконок героев через палитровое сжатие PNG.
-</details>
-
-## Лицензия и благодарности
-
-Проект распространяется по лицензии [MIT](LICENSE). Сторонние компоненты и их
-лицензии перечислены в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-- Dota 2 и связанные материалы — торговая марка Valve Corporation; проект не
-  аффилирован с Valve.
-- Спасибо сообществам [OpenDota](https://www.opendota.com/),
-  [Vosk](https://alphacephei.com/vosk/), [Edge TTS](https://github.com/rany2/edge-tts)
-  и [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter).
-
-<div align="center">
-
-Сделано с ❤️ для игроков Dota 2. Если проект помог — поставьте ⭐ репозиторию!
-
-</div>
+If this project is useful to you, feedback and GitHub stars are welcome.
